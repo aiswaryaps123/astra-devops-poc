@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  namespace: {{ .Release.Namespace }}
+data:
+  APP_ENV: {{ .Values.appConfig.env | quote }}
+  APP_MESSAGE: {{ .Values.appConfig.message | quote }}
+  default.conf: |
+    server {
+      listen 80;
+      server_name localhost;
+      root /usr/share/nginx/html;
+      index index.html;
+
+      location /api/status {
+        default_type application/json;
+        return 200 '{"app":"astra-status-app","status":"healthy","host":"$hostname","runtime":"k3s","message":"{{ .Values.appConfig.message }}"}';
+      }
+    }

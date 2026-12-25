@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: astra-poc-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus-grafana
+spec:
+  groups:
+    - name: astra-pod-alerts
+      rules:
+        - alert: PodCrashLooping
+          expr: rate(kube_pod_container_status_restarts_total{namespace="demo"}[5m]) * 60 * 5 > 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Pod {{ $labels.pod }} is restarting in namespace {{ $labels.namespace }}"
+            description: "Container {{ $labels.container }} has restarted recently."
+
+        - alert: PodNotReady
+          expr: kube_pod_status_ready{namespace="demo", condition="true"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.pod }} is not ready"
+            description: "Pod has been unready in namespace {{ $labels.namespace }} for over 2 minutes."
+
+        - alert: HighPodCPU
+          expr: sum(rate(container_cpu_usage_seconds_total{namespace="demo", container!=""}[2m])) by (pod) > 0.15
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage on pod {{ $labels.pod }}"
+            description: "CPU usage exceeded 150m for more than 2 minutes."

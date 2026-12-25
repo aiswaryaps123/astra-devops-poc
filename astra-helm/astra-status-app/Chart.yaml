@@ -1,0 +1,6 @@
+apiVersion: v2
+name: astra-status-app
+description: Lightweight status microservice running on K3s (Astra)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Astra Status App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .card { background: #1e293b; padding: 2rem; border-radius: 12px; width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .badge { display: inline-block; background: #16a34a; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: bold; }
+    pre { background: #0f172a; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🚀 astra-status-app</h2>
+    <p><span class="badge">HEALTHY</span> &nbsp;Running on K3s (`Astra`)</p>
+    <p>Live response from <code>/api/status</code>:</p>
+    <pre id="output">Loading...</pre>
+  </div>
+  <script>
+    fetch('/api/status')
+      .then(r => r.json())
+      .then(data => document.getElementById('output').textContent = JSON.stringify(data, null, 2))
+      .catch(err => document.getElementById('output').textContent = 'Error: ' + err);
+  </script>
+</body>
+</html>

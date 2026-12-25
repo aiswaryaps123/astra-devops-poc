@@ -1,0 +1,23 @@
+replicaCount: 1
+
+image:
+  repository: nginx
+  pullPolicy: Never
+  tag: ""
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30088
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+appConfig:
+  env: "production"
+  message: "Microservice running cleanly on Astra"
